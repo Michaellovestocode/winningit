@@ -1,0 +1,17 @@
+[Unit]
+Description=BTC Perpetual Futures Signal Bot
+After=network.target
+
+[Service]
+Type=simple
+# Update these two paths to match your actual VPS deployment location/user
+User=your_vps_username
+WorkingDirectory=/home/your_vps_username/btc_signal_bot
+ExecStart=/home/your_vps_username/btc_signal_bot/venv/bin/python main.py
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/btc_signal_bot.log
+StandardError=append:/var/log/btc_signal_bot.log
+
+[Install]
+WantedBy=multi-user.target
