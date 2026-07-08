@@ -44,6 +44,12 @@ async def run_once(exchange: ExchangeClient):
 
     result = evaluate_signal(entry_df, trend_df, funding_rate, oi_series)
 
+    log.info(
+    f"Direction={result.direction} | "
+    f"Confidence={result.confidence:.0%} | "
+    f"Reasons={' | '.join(result.reasons)}"
+)
+
     if result.direction is None:
         log.info(f"No signal. Confidence={result.confidence:.0%} | {result.reasons[-1]}")
         return
